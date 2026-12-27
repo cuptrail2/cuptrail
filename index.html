@@ -31,8 +31,37 @@ p{line-height:1.7;color:var(--brown)}
 .filters button{border:1px solid var(--green);padding:12px 20px;background:transparent;color:var(--green);cursor:pointer}
 .filters button.active{background:var(--green);color:white}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:white;padding:25px;border:1px solid var(--border)}
-.card h3{font:normal 23px Georgia,serif;margin:12px 0}
+.card{
+  background:var(--cream);
+  padding:28px;
+  border:1px solid var(--border);
+  border-radius:3px;
+  transition:transform .2s ease, box-shadow .2s ease;
+  min-height:230px;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(23,61,50,.08);
+}
+
+.card h3{
+  color:#171717;
+  font-size:25px;
+  line-height:1.25;
+  margin:15px 0;
+}
+
+.card-icon{
+  font-size:23px;
+  margin-bottom:12px;
+}
+
+.card h3.font-1{font-family:Georgia,serif;font-weight:normal}
+.card h3.font-2{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-1px}
+.card h3.font-3{font-family:"Trebuchet MS",sans-serif;font-weight:normal}
+.card h3.font-4{font-family:Georgia,serif;font-style:italic}
+.card h3.font-5{font-family:"Courier New",monospace;font-weight:bold}
 .city{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#88755E}
 .address{font-size:14px;min-height:45px}
 .status{font-size:11px;color:#806B4D;border-top:1px solid var(--border);padding-top:14px;margin-top:15px}
