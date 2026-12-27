@@ -115,9 +115,25 @@ p{line-height:1.7;color:var(--brown)}
 .address{font-size:14px;min-height:45px}
 .status{font-size:11px;color:#806B4D;border-top:1px solid var(--border);padding-top:14px;margin-top:15px}
 .count{color:var(--brown);font-size:14px}
-.pass{padding:75px 7%;background:var(--green);color:white}
-.pass p{color:#E7DFD2}
-.pass h2{font-size:48px}
+.pass{
+  padding:100px 9%;
+  background:var(--green);
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+.pass p{
+  color:#E7DFD2;
+  font-size:16px;
+  max-width:600px;
+  line-height:1.9;
+}
+.pass h2{
+  font-size:clamp(36px,5vw,58px);
+  line-height:1.15;
+  margin:20px 0;
+  letter-spacing:-1.5px;
+}
 footer{padding:35px 7%;font-size:13px}
 @media(max-width:750px){
 header{padding:20px;display:block}
