@@ -30,38 +30,63 @@ p{line-height:1.7;color:var(--brown)}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
 .filters button{border:1px solid var(--green);padding:12px 20px;background:transparent;color:var(--green);cursor:pointer}
 .filters button.active{background:var(--green);color:white}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+..grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+  align-items:stretch;
+}
+
 .card{
   background:var(--cream);
-  padding:28px;
-  border:1px solid var(--border);
-  border-radius:3px;
-  transition:transform .2s ease, box-shadow .2s ease;
-  min-height:230px;
+  padding:32px;
+  border:1px solid #E2D6C4;
+  border-radius:5px;
+  min-height:255px;
+  transition:all .3s ease;
+  position:relative;
 }
 
 .card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 10px 25px rgba(23,61,50,.08);
-}
-
-.card h3{
-  color:#171717;
-  font-size:25px;
-  line-height:1.25;
-  margin:15px 0;
+  transform:translateY(-5px);
+  box-shadow:0 14px 30px rgba(23,61,50,.10);
+  border-color:#B9A990;
 }
 
 .card-icon{
-  font-size:23px;
-  margin-bottom:12px;
+  font-size:19px;
+  margin-bottom:20px;
+  opacity:.85;
+}
+
+..card h3{
+  color:#171717;
+  font-size:29px;
+  line-height:1.2;
+  margin:15px 0 18px;
+  min-height:70px;
+  overflow-wrap:anywhere;
 }
 
 .card h3.font-1{font-family:Georgia,serif;font-weight:normal}
-.card h3.font-2{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-1px}
-.card h3.font-3{font-family:"Trebuchet MS",sans-serif;font-weight:normal}
+.card h3.font-2{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-1.2px}
+.card h3.font-3{font-family:"Trebuchet MS",sans-serif;font-weight:normal;letter-spacing:.3px}
 .card h3.font-4{font-family:Georgia,serif;font-style:italic}
-.card h3.font-5{font-family:"Courier New",monospace;font-weight:bold}
+.card h3.font-5{font-family:"Courier New",monospace;font-weight:bold;letter-spacing:-1px}
+
+.city{
+  font-size:10px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:#88755E;
+}
+
+.address{
+  font-size:13px;
+  min-height:45px;
+  line-height:1.7;
+}
+
 .city{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#88755E}
 .address{font-size:14px;min-height:45px}
 .status{font-size:11px;color:#806B4D;border-top:1px solid var(--border);padding-top:14px;margin-top:15px}
