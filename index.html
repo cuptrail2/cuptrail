@@ -110,7 +110,22 @@ p{line-height:1.7;color:var(--brown)}
   min-height:45px;
   line-height:1.7;
 }
-
+.directions{
+  display:inline-block;
+  margin-top:18px;
+  color:var(--green);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+  text-decoration:none;
+  border-bottom:1px solid #A47C50;
+  padding-bottom:5px;
+  transition:all .3s ease;
+}
+.directions:hover{
+  color:#A47C50;
+  border-color:var(--green);
+}
 .city{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#88755E}
 .address{font-size:14px;min-height:45px}
 .status{font-size:11px;color:#806B4D;border-top:1px solid var(--border);padding-top:14px;margin-top:15px}
@@ -269,8 +284,7 @@ document.getElementById("cafeGrid").innerHTML=results.map(c=>`
       href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c[0] + ', ' + c[1] + ', ' + c[2] + ', India')}"
       target="_blank"
       rel="noopener noreferrer"
-      style="display:inline-block;margin-top:15px;color:#173D32;font-weight:bold;text-decoration:none">
-      Get directions →
+     class="directions">
     </a>
   </article>
 `).join("");
