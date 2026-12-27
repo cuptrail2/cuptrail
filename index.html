@@ -3,27 +3,57 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CupTrail | Find Your Next Favourite Cup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CupTrail — Discover Your Next Favourite Café</title>
 <style>
+:root {
+  --green:#173D32;
+  --cream:#F4EBDD;
+  --white:#FFFAF2;
+  --brown:#665D50;
+  --border:#E4D9C8;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#F4EBDD;color:#173D32;font-family:Arial,sans-serif}
-header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center}
-.logo{font: bold 30px Georgia,serif}
-nav a{margin-left:22px;color:#173D32;text-decoration:none;font-size:14px}
-.hero{padding:110px 8%;min-height:580px}
+body{margin:0;background:var(--cream);color:var(--green);font-family:Arial,sans-serif}
+header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font: bold 32px Georgia,serif}
+nav a{margin-left:24px;color:var(--green);text-decoration:none}
+.hero{padding:90px 7% 100px}
 .eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:12px}
-h1{font:normal clamp(48px,8vw,88px)/1.05 Georgia,serif;max-width:750px;margin:25px 0}
-p{line-height:1.8;color:#665D50}
-.intro{font-size:18px;max-width:520px}
-.button{display:inline-block;background:#173D32;color:white;padding:16px 25px;text-decoration:none;margin-top:20px}
-section.content{background:#FFFAF2;padding:65px 8%}
+h1{font:normal clamp(48px,7vw,82px)/1.08 Georgia,serif;max-width:800px;margin:25px 0}
 h2{font:normal 42px Georgia,serif}
-footer{padding:30px 8%;font-size:13px}
-@media(max-width:600px){header{padding:20px;flex-wrap:wrap}nav{margin-top:20px}nav a{margin-left:0;margin-right:15px}.hero{padding:75px 8%}}
+p{line-height:1.7;color:var(--brown)}
+.hero p{font-size:18px;max-width:550px}
+.button{display:inline-block;background:var(--green);color:white;padding:16px 25px;text-decoration:none;margin-top:20px}
+.section{padding:75px 7%;background:var(--white)}
+.search{width:100%;padding:17px;border:1px solid var(--border);background:white;font-size:16px;margin:20px 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{border:1px solid var(--green);padding:12px 20px;background:transparent;color:var(--green);cursor:pointer}
+.filters button.active{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;padding:25px;border:1px solid var(--border)}
+.card h3{font:normal 23px Georgia,serif;margin:12px 0}
+.city{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#88755E}
+.address{font-size:14px;min-height:45px}
+.status{font-size:11px;color:#806B4D;border-top:1px solid var(--border);padding-top:14px;margin-top:15px}
+.count{color:var(--brown);font-size:14px}
+.pass{padding:75px 7%;background:var(--green);color:white}
+.pass p{color:#E7DFD2}
+.pass h2{font-size:48px}
+footer{padding:35px 7%;font-size:13px}
+@media(max-width:750px){
+header{padding:20px;display:block}
+nav{margin-top:20px}
+nav a{margin:0 15px 0 0}
+.hero{padding:65px 7%}
+.section,.pass{padding:55px 7%}
+.grid{grid-template-columns:1fr}
+h2{font-size:34px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">CupTrail.</div>
 <nav>
@@ -32,30 +62,110 @@ footer{padding:30px 8%;font-size:13px}
 <a href="#about">About</a>
 </nav>
 </header>
+
 <main>
-<div class="hero">
-<div class="eyebrow">A new way to discover coffee</div>
-<h1>Find your next favourite cup.</h1>
-<p class="intro">Discover beautiful cafés, explore new coffee experiences and make every coffee outing special.</p>
-<a class="button" href="#explore">Explore cafés</a>
-</div>
-<section class="content" id="explore">
+<section class="hero">
 <div class="eyebrow">Chandigarh · Mohali · Panchkula</div>
-<h2>Your next favourite café awaits.</h2>
-<p>Thirty cafés. Three cities. A whole year of discovery.</p>
-<p>Our café directory is coming soon.</p>
+<h1>Find your next favourite cup.</h1>
+<p>Discover beautiful cafés, explore new coffee experiences and make every coffee outing special.</p>
+<a class="button" href="#explore">Explore cafés</a>
 </section>
-<section class="content" id="pass">
+
+<section class="section" id="explore">
+<div class="eyebrow">The CupTrail café guide</div>
+<h2>Explore the neighbourhood.</h2>
+<p>Discover coffee spots across the Tricity.</p>
+
+<input class="search" id="search" placeholder="Search cafés, sectors or locations..." oninput="renderCafes()">
+
+<div class="filters">
+<button class="active" onclick="setCity('All',this)">All cafés</button>
+<button onclick="setCity('Chandigarh',this)">Chandigarh</button>
+<button onclick="setCity('Mohali',this)">Mohali</button>
+<button onclick="setCity('Panchkula',this)">Panchkula</button>
+</div>
+
+<div class="count" id="count"></div>
+<div class="grid" id="cafeGrid"></div>
+</section>
+
+<section class="pass" id="pass">
 <div class="eyebrow">One membership. A year of discovery.</div>
 <h2>The CupTrail Pass</h2>
 <h2>₹5,000 / year</h2>
-<p>Membership benefits will be activated once participating cafés are confirmed.</p>
+<p>Explore participating cafés and enjoy the coffee experiences included in your annual membership.</p>
+<p>Membership sales will open after café partnerships and benefits are confirmed.</p>
 </section>
-<section class="content" id="about">
+
+<section class="section" id="about">
+<div class="eyebrow">Our philosophy</div>
 <h2>Made for the love of coffee.</h2>
-<p>Find your next favourite cup with CupTrail.</p>
+<p>We believe every great café has a story, and every coffee outing can lead to a new favourite.</p>
 </section>
 </main>
-<footer>© 2026 CupTrail. All rights reserved.</footer>
+
+<footer>© 2026 CupTrail. Find your next favourite cup.</footer>
+
+<script>
+const cafes = [
+["Amari Artisanal Cafe and Bar","SCO 6-7, Madhya Marg, Sector 9D","Chandigarh"],
+["Peachy Flagship","SCF-24, Inner Market, Sector 8B","Chandigarh"],
+["Blue Tokai Coffee Roasters","SCO 403/404, Sector 35C","Chandigarh"],
+["Blue Tokai Coffee Roasters","SCO 14-15, Sector 8C","Chandigarh"],
+["Blue Tokai Coffee Roasters","SCO 33, Sector 26","Chandigarh"],
+["Third Wave Coffee","SCO 467-468, Sector 35C","Chandigarh"],
+["Third Wave Coffee","SCO 4, Sector 7C","Chandigarh"],
+["First Coffee","SCO 469, Himalaya Marg, Sector 35C","Chandigarh"],
+["DoubleShot Coffee Roasters","SCO 36, Inner Market, Sector 8B","Chandigarh"],
+["Tan Coffee","Booth 67, Sector 8B","Chandigarh"],
+["Backpackers Cafe","Madhya Marg, Sector 8C","Chandigarh"],
+["Cafe JC","Shop No. 2 & 3, Sector 10D","Chandigarh"],
+["The Willow Cafe","Shop No. 1, Sector 10D","Chandigarh"],
+["Books N Brew","SCO 8, 1st Floor, Sector 16D","Chandigarh"],
+["Kaffa Coffee Roasters","SCO 9, Sector 79","Mohali"],
+["Mielo - Caffè & Bakehouse","IT City Road, near Mohali Airport Chowk, Sector 82","Mohali"],
+["Blue Tokai Coffee Roasters","SCO 48, District One, Sector 68","Mohali"],
+["Third Wave Coffee","Shop No. 27, Jubilee Walk, Sector 70","Mohali"],
+["Chelvies Coffee","SCF 121 C, Phase 3B2, Sector 60","Mohali"],
+["Chelvies Coffee","Centre-2, Block-F, Aerocity","Mohali"],
+["Tapiocha Bubble Bar & Café","18, Jubilee Walk, Sector 70","Mohali"],
+["Waycup Cafe","SCO 1, Main Market, Sector 68","Mohali"],
+["The Chocolate Room","SCF 48, Phase 5, Sector 59","Mohali"],
+["Blue Tokai Coffee Roasters","SCO 68, Sector 11","Panchkula"],
+["Third Wave Coffee","SCO 306, Urban Estate, Sector 9","Panchkula"],
+["The Coffee Bean & Tea Leaf","Bella Vista, Sector 5","Panchkula"],
+["Copper & Crumb Cafe & Patisserie","SCO 6, Sector 16","Panchkula"],
+["Kali Coffee","Sector 20","Panchkula"],
+["Purple Frog","SCO 304, 2nd Floor, Sector 9","Panchkula"],
+["Okiru Coffee Roasters","B1, Peer Muchalla Road (adjoining Sector 20)","Panchkula"]
+];
+
+let selectedCity = "All";
+
+function setCity(city,button){
+ selectedCity=city;
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderCafes();
+}
+
+function renderCafes(){
+ const term=document.getElementById("search").value.toLowerCase();
+ const results=cafes.filter(c=>{
+  return (selectedCity==="All"||c[2]===selectedCity) &&
+  c.join(" ").toLowerCase().includes(term);
+ });
+ document.getElementById("count").textContent=results.length+" cafés found";
+ document.getElementById("cafeGrid").innerHTML=results.map(c=>`
+  <article class="card">
+   <div class="city">${c[2]}</div>
+   <h3>${c[0]}</h3>
+   <p class="address">${c[1]}</p>
+   <div class="status">Listing under verification · Not yet a confirmed CupTrail partner</div>
+  </article>
+ `).join("");
+}
+renderCafes();
+</script>
 </body>
 </html>
