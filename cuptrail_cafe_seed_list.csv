@@ -1,0 +1,31 @@
+﻿cafe_id,cafe_name,address_as_supplied,city,listing_status,is_partner,public_visible,membership_offer_confirmed,address_verified
+CT-001,Amari Artisanal Cafe and Bar,"SCO 6-7, Madhya Marg, Sector 9D",Chandigarh,prospect,False,False,False,False
+CT-002,Peachy Flagship,"SCF-24, Inner Market, Sector 8B",Chandigarh,prospect,False,False,False,False
+CT-003,Blue Tokai Coffee Roasters,"SCO 403/404, Sector 35C",Chandigarh,prospect,False,False,False,False
+CT-004,Blue Tokai Coffee Roasters,"SCO 14-15, Sector 8C",Chandigarh,prospect,False,False,False,False
+CT-005,Blue Tokai Coffee Roasters,"SCO 33, Sector 26",Chandigarh,prospect,False,False,False,False
+CT-006,Third Wave Coffee,"SCO 467-468, Sector 35C",Chandigarh,prospect,False,False,False,False
+CT-007,Third Wave Coffee,"SCO 4, Sector 7C",Chandigarh,prospect,False,False,False,False
+CT-008,First Coffee,"SCO 469, Himalaya Marg, Sector 35C",Chandigarh,prospect,False,False,False,False
+CT-009,DoubleShot Coffee Roasters,"SCO 36, Inner Market, Sector 8B",Chandigarh,prospect,False,False,False,False
+CT-010,Tan Coffee,"Booth 67, Sector 8B",Chandigarh,prospect,False,False,False,False
+CT-011,Backpackers Cafe,"Madhya Marg, Sector 8C",Chandigarh,prospect,False,False,False,False
+CT-012,Cafe JC,"Shop No. 2 & 3, Sector 10D",Chandigarh,prospect,False,False,False,False
+CT-013,The Willow Cafe,"Shop No. 1, Sector 10D",Chandigarh,prospect,False,False,False,False
+CT-014,Books N Brew,"SCO 8, 1st Floor, Sector 16D",Chandigarh,prospect,False,False,False,False
+CT-015,Kaffa Coffee Roasters,"SCO 9, Sector 79",Mohali,prospect,False,False,False,False
+CT-016,Mielo - Caffè & Bakehouse,"IT City Road, near Mohali Airport Chowk, Sector 82",Mohali,prospect,False,False,False,False
+CT-017,Blue Tokai Coffee Roasters,"SCO 48, District One, Sector 68",Mohali,prospect,False,False,False,False
+CT-018,Third Wave Coffee,"Shop No. 27, Jubilee Walk, Sector 70",Mohali,prospect,False,False,False,False
+CT-019,Chelvies Coffee,"SCF 121 C, Phase 3B2, Sector 60",Mohali,prospect,False,False,False,False
+CT-020,Chelvies Coffee,"Centre-2, Block-F, Aerocity",Mohali,prospect,False,False,False,False
+CT-021,Tapiocha Bubble Bar & Café,"18, Jubilee Walk, Sector 70",Mohali,prospect,False,False,False,False
+CT-022,Waycup Cafe,"SCO 1, Main Market, Sector 68",Mohali,prospect,False,False,False,False
+CT-023,The Chocolate Room,"SCF 48, Phase 5, Sector 59",Mohali,prospect,False,False,False,False
+CT-024,Blue Tokai Coffee Roasters,"SCO 68, Sector 11",Panchkula,prospect,False,False,False,False
+CT-025,Third Wave Coffee,"SCO 306, Urban Estate, Sector 9",Panchkula,prospect,False,False,False,False
+CT-026,The Coffee Bean & Tea Leaf,"Bella Vista, Sector 5",Panchkula,prospect,False,False,False,False
+CT-027,Copper & Crumb Cafe & Patisserie,"SCO 6, Sector 16",Panchkula,prospect,False,False,False,False
+CT-028,Kali Coffee,Sector 20,Panchkula,prospect,False,False,False,False
+CT-029,Purple Frog,"SCO 304, 2nd Floor, Sector 9",Panchkula,prospect,False,False,False,False
+CT-030,Okiru Coffee Roasters,"B1, Peer Muchalla Road (adjoining Sector 20)",Panchkula,prospect,False,False,False,False
