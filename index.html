@@ -16,11 +16,35 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--green);font-family:Arial,sans-serif}
 header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font: bold 32px Georgia,serif}
+.logo{
+  font: bold 36px Georgia,serif;
+  letter-spacing:-1.5px;
+  color:var(--green);
+}
+
+.logo span{color:#A47C50}
+
+.logo small{
+  display:block;
+  font:normal 9px Arial,sans-serif;
+  letter-spacing:3px;
+  margin-top:5px;
+  color:var(--brown);
+}
 nav a{margin-left:24px;color:var(--green);text-decoration:none}
-.hero{padding:90px 7% 100px}
+.hero{
+  padding:120px 7% 135px;
+  max-width:1500px;
+  margin:auto;
+}
 .eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:12px}
-h1{font:normal clamp(48px,7vw,82px)/1.08 Georgia,serif;max-width:800px;margin:25px 0}
+h1{
+  font:normal clamp(54px,7.5vw,96px)/1.05 Georgia,serif;
+  max-width:900px;
+  margin:30px 0;
+  letter-spacing:-3px;
+  color:#173D32;
+}
 h2{font:normal 42px Georgia,serif}
 p{line-height:1.7;color:var(--brown)}
 .hero p{font-size:18px;max-width:550px}
@@ -100,6 +124,13 @@ header{padding:20px;display:block}
 nav{margin-top:20px}
 nav a{margin:0 15px 0 0}
 .hero{padding:65px 7%}
+  .hero p{
+  font-size:18px;
+  max-width:520px;
+  line-height:1.9;
+  color:#665D50;
+  letter-spacing:.2px;
+}
 .section,.pass{padding:55px 7%}
 .grid{grid-template-columns:1fr}
 h2{font-size:34px}
@@ -109,7 +140,7 @@ h2{font-size:34px}
 <body>
 
 <header>
-<div class="logo">CupTrail.</div>
+<div class="logo">CupTrail<span>.</span><small>THE ART OF COFFEE DISCOVERY</small></div>
 <nav>
 <a href="#explore">Explore</a>
 <a href="#pass">The Pass</a>
