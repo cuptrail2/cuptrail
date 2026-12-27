@@ -156,14 +156,23 @@ function renderCafes(){
   c.join(" ").toLowerCase().includes(term);
  });
  document.getElementById("count").textContent=results.length+" cafés found";
- document.getElementById("cafeGrid").innerHTML=results.map(c=>`
+ 
+document.getElementById("cafeGrid").innerHTML=results.map(c=>`
   <article class="card">
-   <div class="city">${c[2]}</div>
-   <h3>${c[0]}</h3>
-   <p class="address">${c[1]}</p>
-   <div class="status">Listing under verification · Not yet a confirmed CupTrail partner</div>
+    <div class="city">${c[2]}</div>
+    <h3>${c[0]}</h3>
+    <p class="address">${c[1]}</p>
+    <div class="status">Listing under verification · Not yet a confirmed CupTrail partner</div>
+    <a
+      href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c[0] + ', ' + c[1] + ', ' + c[2] + ', India')}"
+      target="_blank"
+      rel="noopener noreferrer"
+      style="display:inline-block;margin-top:15px;color:#173D32;font-weight:bold;text-decoration:none">
+      Get directions →
+    </a>
   </article>
- `).join("");
+`).join("");
+
 }
 renderCafes();
 </script>
