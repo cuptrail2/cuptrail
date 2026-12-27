@@ -281,6 +281,13 @@ document.getElementById("cafeGrid").innerHTML=results.map(c=>`
     <p class="address">${c[1]}</p>
     <div class="status">Listing under verification · Not yet a confirmed CupTrail partner</div>
     <a
+  href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c[0] + ', ' + c[1] + ', ' + c[2] + ', India')}"
+  target="_blank"
+  rel="noopener noreferrer"
+  style="display:inline-block;margin-top:18px;color:#173D32;font-size:12px;font-weight:bold;text-decoration:none;border-bottom:1px solid #A47C50;padding-bottom:5px">
+  Get directions →
+</a>
+    <a
       href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c[0] + ', ' + c[1] + ', ' + c[2] + ', India')}"
       target="_blank"
       rel="noopener noreferrer"
