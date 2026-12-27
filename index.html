@@ -188,8 +188,9 @@ function renderCafes(){
  
 document.getElementById("cafeGrid").innerHTML=results.map(c=>`
   <article class="card">
+    <div class="card-icon">${["☕","🥐","🍑","🍰","📚","🍵","🫘","✨"][cafes.indexOf(c)%8]}</div>
     <div class="city">${c[2]}</div>
-    <h3>${c[0]}</h3>
+    <h3 class="font-${cafes.indexOf(c)%5+1}">${c[0]}</h3>
     <p class="address">${c[1]}</p>
     <div class="status">Listing under verification · Not yet a confirmed CupTrail partner</div>
     <a
